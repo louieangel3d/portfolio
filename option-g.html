@@ -53,6 +53,14 @@
   .item .n { position: absolute; top: 8px; left: 8px; background: var(--bg); color: var(--acc); padding: 2px 6px; opacity: 0; transition: opacity .2s; }
   .item:hover .n { opacity: 1; }
 
+  /* Hover: dim everything except the piece under the cursor */
+  @media (hover: hover) {
+    .item, .g-grid > * { transition: opacity .3s ease, filter .3s ease; }
+    .grid:has(.item:hover) .item:not(:hover),
+    .g-grid:has(> :hover) > :not(:hover) { opacity: .25; filter: grayscale(.6); }
+  }
+  @media (prefers-reduced-motion: reduce) { .item, .g-grid > * { transition: none; } }
+
   /* Info panel */
   .info { display: none; padding: 70px 40px 80px 30px; }
   body.show-info .grid { display: none; }
@@ -89,7 +97,6 @@
   .g-grid { columns: 3 240px; column-gap: 12px; }
   .g-grid > * { break-inside: avoid; margin-bottom: 12px; }
   .g-grid img, .g-grid video { width: 100%; height: auto; display: block; cursor: zoom-in; transition: opacity .2s; }
-  .g-grid img:hover, .g-grid video:hover { opacity: .85; }
   .g-grid.few { columns: 2 300px; }
   .g-grid.one { columns: 1; max-width: 900px; }
   #zoom { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.94); cursor: zoom-out; padding: 3vh 3vw; }
