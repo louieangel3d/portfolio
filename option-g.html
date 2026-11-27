@@ -41,12 +41,12 @@
   main { margin-left: var(--side); padding: var(--top) 14px 60px 0; }
   .grid { display: flex; gap: 14px; align-items: flex-start; }
   .grid .col { flex: 1 1 0; min-width: 0; }
-  .item { display: block; width: 100%; break-inside: avoid; margin: 0 0 26px; padding: 0; border: 0; background: none; color: var(--acc); font: inherit; cursor: pointer; text-align: center; }
+  .item { display: block; width: 100%; break-inside: avoid; margin: 0 0 22px; padding: 0; border: 0; background: none; color: var(--acc); font: inherit; cursor: pointer; text-align: center; }
   .item[hidden] { display: none; }
   .item .m { position: relative; overflow: hidden; background: #161616; }
   .item img, .item video { display: block; width: 100%; height: auto; transition: transform .5s ease, filter .3s; }
   .item:hover img, .item:hover video { transform: scale(1.02); }
-  .item .cap { display: block; padding: 10px 12px 0; font-size: 14px; line-height: 1.3; }
+  .item .cap { display: block; padding: 8px 8px 0; font-size: 13px; line-height: 1.3; }
   .item .cap small { display: block; color: var(--dim); font-family: 'Space Mono', monospace; font-size: 11px; text-transform: uppercase; margin-top: 3px; }
   .item:hover .cap { text-decoration: underline; text-underline-offset: 3px; }
   .item:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
@@ -94,7 +94,7 @@
   .g-desc { margin: 0 0 16px; max-width: 70ch; line-height: 1.5; }
   .g-film { margin-bottom: 14px; }
   .g-film video { width: 100%; height: auto; display: block; }
-  .g-grid { columns: 3 240px; column-gap: 12px; }
+  .g-grid { columns: 4 240px; column-gap: 12px; }
   .g-grid > * { break-inside: avoid; margin-bottom: 12px; }
   .g-grid img, .g-grid video { width: 100%; height: auto; display: block; cursor: zoom-in; transition: opacity .2s; }
   .g-grid.few { columns: 2 300px; }
@@ -219,7 +219,7 @@
 
   // Fill columns left to right so the first row holds the first projects
   function layout() {
-    const n = innerWidth < 760 ? 1 : innerWidth < 1100 ? 2 : 3;
+    const w = grid.clientWidth || innerWidth; const n = innerWidth < 760 ? 1 : Math.max(2, Math.min(6, Math.round(w / 400)));
     if (grid.dataset.n == n) return;
     grid.dataset.n = n;
     const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "col"; return c; });
