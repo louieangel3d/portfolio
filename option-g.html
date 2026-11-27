@@ -61,6 +61,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .item, .g-grid > * { transition: none; } }
 
+  .me-photo { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 0 28px; }
   /* Info panel */
   .info { display: none; padding: 70px 40px 80px 30px; }
   body.show-info .grid { display: none; }
@@ -153,6 +154,7 @@
   <div class="grid" id="grid"></div>
   <section class="info" aria-label="Info">
     <div>
+      <img class="me-photo" src="images/louie.webp" alt="Louie Angel sitting on a bench in a glasshouse full of plants">
       <p class="lead">I'm Louie, a multi-media designer and Creative Lead who's happiest when a brief needs a bit of everything.</p>
       <p>I've led creative in-house and worked across brand identity, social campaigns, paid ads, print, packaging, motion, video and 3D, often all for the same client. Starting out in film and photography taught me to think about the whole picture, not just the one asset.</p>
       <p>Right now I'm Creative Lead at Storekit, where I look after everything from customer campaigns to social content.</p>
@@ -183,7 +185,7 @@
   <button type="button" style="background:#E8E8E8" data-c="#E8E8E8" aria-label="Silver" aria-pressed="false"></button>
 </div>
 
-<script src="projects.js?v=12"></script>
+<script src="projects.js?v=13"></script>
 <script>
   const label = { "3d": "3D", motion: "Motion", graphic: "Graphic" };
   const grid = document.getElementById("grid");
