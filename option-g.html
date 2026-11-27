@@ -58,13 +58,18 @@
   .item:hover .n { opacity: 1; }
 
   /* Info panel */
-  .info { display: none; max-width: 760px; padding-top: 10px; }
+  .info { display: none; padding: 70px 40px 80px 30px; }
   body.show-info .grid { display: none; }
-  body.show-info .info { display: block; }
-  .info h2 { font-size: clamp(26px, 3vw, 40px); font-weight: 500; line-height: 1.15; margin: 0 0 30px; letter-spacing: -0.01em; }
-  .info ul { list-style: none; padding: 0; margin: 0 0 30px; }
-  .info li { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 10px 0; border-top: 1px solid #262626; font-size: 15px; }
-  .info li span:first-child { color: var(--dim); }
+  body.show-info .info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 60px 90px; max-width: 1200px; }
+  .info .lead { margin: 0 0 22px; font-size: clamp(20px, 1.9vw, 26px); font-weight: 400; line-height: 1.4; color: var(--acc); max-width: 30ch; }
+  .info p { margin: 0 0 16px; font-size: 15px; line-height: 1.6; color: #CFCFC6; max-width: 46ch; }
+  .info h3 { margin: 0 0 18px; color: var(--dim); font-weight: 400; }
+  .info ul { list-style: none; padding: 0; margin: 0; }
+  .info li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid #1F1F1F; font-size: 14px; line-height: 1.45; color: #CFCFC6; }
+  .info li:last-child { border-bottom: 1px solid #1F1F1F; }
+  .info li span:first-child { color: var(--dim); padding-top: 1px; }
+  .info li strong { color: var(--acc); font-weight: 500; }
+  @media (max-width: 1000px) { body.show-info .info { grid-template-columns: 1fr; padding: 40px 0 60px; } }
 
   /* Colour swatches, bottom right */
   .swatches { position: fixed; right: 14px; bottom: 14px; z-index: 30; display: flex; }
@@ -141,18 +146,25 @@
 <main>
   <div class="grid" id="grid"></div>
   <section class="info" aria-label="Info">
-    <h2>I'm Louie, a designer who started out behind a camera in Hastings and ended up in Blender. I like making products look impossibly shiny and brands feel a bit more fun.</h2>
-    <ul>
-      <li><span class="mono">2025 – now</span><span>Creative Lead, Storekit</span></li>
-      <li><span class="mono">2025</span><span>Creative Lead, Pockla</span></li>
-      <li><span class="mono">2024 – 2025</span><span>Multi-media Graphic Designer, Inspiring Learning</span></li>
-      <li><span class="mono">Ongoing</span><span>Social Media Consultant, upcoming video game</span></li>
-      <li><span class="mono">2023 – 2024</span><span>Junior Designer, Elite Exhibitions</span></li>
-      <li><span class="mono">2022 – 2023</span><span>Content Creator, TheGutCo</span></li>
-      <li><span class="mono">2018 – 2020</span><span>Seasonal Lecturer, Sussex College</span></li>
-      <li><span class="mono">2018</span><span>Graphic Design intern, LABFRESH, Amsterdam</span></li>
-      <li><span class="mono">2015 – 2022</span><span>Freelance film and graphic design</span></li>
-    </ul>
+    <div>
+      <p class="lead">I'm Louie, a designer who started out behind a camera in Hastings and ended up in Blender.</p>
+      <p>I like making products look impossibly shiny and brands feel a bit more fun. These days that's 3D renders, motion, social content and the odd mascot, mostly for startups and product brands.</p>
+      <p>Open to freelance projects. Say hello at <a href="mailto:whitedyerlouie@gmail.com">whitedyerlouie@gmail.com</a>.</p>
+    </div>
+    <div>
+      <h3 class="mono">Experience</h3>
+      <ul>
+        <li><span class="mono">2025 – now</span><span><strong>Creative Lead</strong>, Storekit</span></li>
+        <li><span class="mono">2025</span><span><strong>Creative Lead</strong>, Pockla</span></li>
+        <li><span class="mono">2024 – 25</span><span><strong>Multi-media Designer</strong>, Inspiring Learning</span></li>
+        <li><span class="mono">Ongoing</span><span><strong>Social Media Consultant</strong>, upcoming video game</span></li>
+        <li><span class="mono">2023 – 24</span><span><strong>Junior Designer</strong>, Elite Exhibitions</span></li>
+        <li><span class="mono">2022 – 23</span><span><strong>Content Creator</strong>, TheGutCo</span></li>
+        <li><span class="mono">2018 – 20</span><span><strong>Seasonal Lecturer</strong>, Sussex College</span></li>
+        <li><span class="mono">2018</span><span><strong>Design intern</strong>, LABFRESH, Amsterdam</span></li>
+        <li><span class="mono">2015 – 22</span><span><strong>Freelance</strong> film &amp; graphic design</span></li>
+      </ul>
+    </div>
   </section>
 </main>
 
