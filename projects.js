@@ -37,5 +37,6 @@ const PROJECTS = [
   {client: "Flashbay", tag: "Product visuals", category: "3d", what: "Product renders for branded bottles.", media: ["bottles.webp"]},
   {client: "styrxr", tag: "Product visuals · 3D", category: "3d", what: "Product render for a snack bar.", media: ["styrxr.webp"]},
   {client: "ST FAITHS RD", tag: "Album artwork", category: "graphic", what: "Album cover.", media: ["kahira-album.webp"]},
-  {client: "Personal work", tag: "Self-initiated", category: "3d", what: "Self-initiated renders and artwork.", media: ["comet.webp","hair.webp","star.webp","pendant.webp","grass.webp","walking-animation.mp4"]}
+  {client: "ELLIPSOID", tag: "Album artwork · Type", category: "graphic", what: "Album cover artwork and lettering for my ELLIPSOID project.", media: ["ellipsoid-album.webp"]},
+  {client: "Ellipsoid (personal work)", tag: "Self-initiated · 3D · Art direction", category: "3d", what: "My own art project: a monochrome world of chrome figures, jewellery and red accents, made in Blender and Daz.", media: ["ell-red.webp","ell-knight.webp","ell-lighter-anim.mp4","ell-star-pendant.webp","ell-hand.webp","ell-key.webp","ell-ball.mp4","ell-hands.webp","ell-rings.webp","ell-hair.webp","ell-orbs.webp","ell-veil.webp","ell-key-anim.mp4","comet.webp","hair.webp","star.webp","pendant.webp","grass.webp","walking-animation.mp4"]},
 ];
