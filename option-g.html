@@ -174,7 +174,7 @@
       const v = document.createElement("video");
       Object.assign(v, { muted: true, loop: true, playsInline: true }); v.setAttribute("muted", "");
       v.poster = src.replace(".mp4", "-poster.webp"); v.setAttribute("aria-label", alt);
-      if (full) { v.src = src; v.autoplay = true; v.controls = true; } else { v.dataset.src = src; lazy.observe(v); }
+      if (full) { v.src = src; v.controls = true; if (/-film\.mp4$/.test(file)) { v.muted = false; v.removeAttribute("muted"); v.loop = false; } else { v.autoplay = true; } } else { v.dataset.src = src; lazy.observe(v); }
       return v;
     }
     const i = document.createElement("img"); i.src = src; i.alt = alt; i.loading = "lazy"; i.decoding = "async"; return i;
