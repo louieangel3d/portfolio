@@ -8,7 +8,7 @@
   featured: true shows it on the homepage (keep it to about 6)
 */
 const PROJECTS = [
-  {client: "Storekit", tag: "Creative Lead · Campaigns · Social", category: "graphic", featured: true, what: "Leading creative across customer stories, campaign stats, social and motion.", media: ["storekit-boom.webp","pints-stat.webp","ezgif-optimize.mp4","salad-statement.mp4"]},
+  {client: "Storekit", tag: "Creative Lead · Campaigns · Film · Social", category: "graphic", featured: true, what: "Leading creative across brand films, customer stories, logo animation, app visuals and social.", thumb: "storekit-teaser.mp4", media: ["storekit-film.mp4","storekit-boom.webp","storekit-globe.mp4","field-map.mp4","pints-stat.webp","ezgif-optimize.mp4","salad-statement.mp4"]},
   {client: "Kingswood", tag: "Brand · Print · Social", category: "graphic", featured: true, what: "Brochures, badges, social posts and a logo animation for an outdoor education provider.", media: ["kingswood-magazine.webp","gif-ad.mp4","kingswood-badge.webp","kingswood-review.webp","kw-thrive.mp4"]},
   {client: "Hylo Athletics", tag: "Campaign · Paid social", category: "graphic", featured: true, what: "Ad campaign and product visuals for a running shoe brand.", media: ["hylo-bounce.webp","hylo-durable.webp","render-1.webp"]},
   {client: "EDGELORD", tag: "Brand · Social · Motion", category: "graphic", featured: true, what: "Brand identity, social and web assets for a knife brand, from kinetic type to product shots.", media: ["edgelord-poster.webp","chopping-falling.mp4","spinning-razor.mp4","render-1-1.webp"]},
@@ -21,7 +21,6 @@ const PROJECTS = [
   {client: "Sushidog", tag: "App design · Loyalty", category: "graphic", what: "Loyalty app screens and launch visual for a sushi restaurant brand.", media: ["sushidog.webp"]},
   {client: "Pocket Waiter", tag: "Product visuals · Print", category: "graphic", what: "Order-and-pay table card design, visualised in 3D.", media: ["pocket-waiter.webp"]},
   {client: "Black Dog Pub", tag: "Social · Launch", category: "graphic", what: "Social launch campaign for a new pub's first pop-up lunch.", media: ["black-dog.webp"]},
-  {client: "FIELD", tag: "App motion · UI", category: "motion", what: "Animated app mock-up showing live delivery tracking.", media: ["field-map.mp4"]},
   {client: "Live visuals", tag: "Projection · Motion", category: "motion", what: "Projected visuals for a live event in a concert venue.", media: ["projection.mp4"]},
   {client: "Tropic", tag: "Product visuals · 3D", category: "3d", what: "Product renders for Tropic's Skin Re-Leaf moisturiser.", media: ["tropic-2.webp","tropic-1.webp"]},
   {client: "Kirkwood", tag: "Mascot · Web", category: "3d", what: "Low-poly owl mascot, designed and rendered for web and social.", media: ["kirkwood-owl.webp"]},
