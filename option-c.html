@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Louie Angel – Option C: The Bento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5">
+<style>
+  body { background: #0E0E0E; color: #EDEBE4; }
+  a { color: inherit; }
+  .wrap { padding: 0 12px; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 4px; font-size: 14px; }
+  .bar .me { font-weight: 600; }
+  .bar nav { display: flex; gap: 20px; }
+  .bar a { text-decoration: none; opacity: .75; } .bar a:hover { opacity: 1; }
+  .hero { padding: 48px 4px 32px; }
+  .hero h1 { margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 7.5vw, 120px); line-height: .95; letter-spacing: -0.02em; max-width: 14ch; }
+  .hero h1 em { color: #D8F35A; }
+  .marquee { overflow: hidden; border-top: 1px solid #2A2A2A; border-bottom: 1px solid #2A2A2A; margin: 12px 0 18px; white-space: nowrap; }
+  .marquee div { display: inline-block; padding: 12px 0; animation: run 45s linear infinite; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+  .marquee span { margin: 0 22px; } .marquee span::after { content: "✦"; margin-left: 44px; color: #D8F35A; }
+  @keyframes run { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee div { animation: none; } }
+  .filters2 { display: flex; flex-wrap: wrap; gap: 6px 26px; padding: 0 4px 16px; font-family: 'Instrument Serif', serif; font-size: 26px; }
+  .filters2 button { font: inherit; background: none; border: 0; padding: 4px 0; min-height: 44px; color: #6E6C66; cursor: pointer; }
+  .filters2 button[aria-pressed="true"] { color: #EDEBE4; font-style: italic; }
+  .filters2 sup { font-family: Inter, sans-serif; font-size: 11px; margin-left: 3px; }
+  .bento { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); grid-auto-rows: 190px; grid-auto-flow: dense; gap: 8px; }
+  .cell { position: relative; overflow: hidden; border: 0; padding: 0; border-radius: 14px; background: #1C1C1C; cursor: none; font: inherit; }
+  .cell[hidden] { display: none; }
+  .cell.big { grid-column: span 2; grid-row: span 2; }
+  .cell.wide { grid-column: span 2; }
+  .cell.tall { grid-row: span 2; }
+  .cell img, .cell video { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease, filter .3s; }
+  .bento:hover .cell img, .bento:hover .cell video { filter: brightness(.55); }
+  .bento .cell:hover img, .bento .cell:hover video { filter: none; transform: scale(1.04); }
+  .cell:focus-visible { outline: 2px solid #D8F35A; outline-offset: 2px; }
+  #cursor { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; padding: 8px 14px; border-radius: 999px; background: #D8F35A; color: #0E0E0E; font-size: 13px; font-weight: 600; white-space: nowrap; transform: translate(-50%, -140%) scale(0); transition: transform .15s ease; }
+  #cursor.on { transform: translate(-50%, -140%) scale(1); }
+  #cursor small { font-weight: 400; opacity: .7; margin-left: 6px; }
+  @media (hover: none) { .cell { cursor: pointer; } #cursor { display: none; } }
+  @media (max-width: 500px) { .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 44vw; } .cell.big, .cell.wide { grid-column: span 2; } }
+  .end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 80px 4px 30px; }
+  .end a.big { font-family: 'Instrument Serif', serif; font-size: clamp(32px, 5vw, 72px); text-decoration: none; }
+  .end a.big:hover { color: #D8F35A; font-style: italic; }
+  #gallery { background: #161616; color: #EDEBE4; } .g-head { background: #161616; border-color: #2A2A2A; } .g-head p { color: #9C9A93; } .g-close { border-color: #EDEBE4; color: #EDEBE4; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <span class="me">Louie Angel</span>
+    <nav aria-label="Main"><a href="about.html">About</a><a href="https://www.instagram.com/_ellipsoid_/">Instagram</a><a href="mailto:whitedyerlouie@gmail.com">Email</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1>3D, motion &amp; graphics that are <em>a bit</em> different.</h1>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+  <div class="filters2" role="group" aria-label="Filter work">
+    <button type="button" data-f="all" aria-pressed="true">Everything<sup id="n-all"></sup></button>
+    <button type="button" data-f="3d" aria-pressed="false">3D<sup id="n-3d"></sup></button>
+    <button type="button" data-f="motion" aria-pressed="false">Motion<sup id="n-motion"></sup></button>
+    <button type="button" data-f="graphic" aria-pressed="false">Graphic<sup id="n-graphic"></sup></button>
+  </div>
+
+  <main class="bento" id="bento"></main>
+
+  <footer class="end">
+    <a class="big" href="mailto:whitedyerlouie@gmail.com">whitedyerlouie@gmail.com</a>
+    <nav aria-label="Elsewhere" style="display:flex;gap:20px"><a href="https://www.instagram.com/_ellipsoid_/">Instagram</a><a href="https://www.youtube.com/@pistolShoey">YouTube</a><a href="about.html">About</a></nav>
+  </footer>
+</div>
+<div id="cursor" aria-hidden="true"></div>
+
+<script src="projects.js?v=5"></script>
+<script src="site.js?v=5"></script>
+<script>
+  const names = PROJECTS.filter(p => p.client !== "Personal work").map(p => p.client);
+  const mq = document.getElementById("mq");
+  mq.innerHTML = [...names, ...names].map(n => "<span></span>").join("");
+  mq.querySelectorAll("span").forEach((s, i) => s.textContent = names[i % names.length]);
+
+  const bento = document.getElementById("bento"), cursor = document.getElementById("cursor");
+  const pieces = allPieces();
+  // A repeating size rhythm keeps the grid lively; featured first pieces get the big slots
+  const rhythm = ["big", "", "", "tall", "", "wide", "", "", "", "tall", "", "", "wide", "", ""];
+  let r = 0;
+  const cells = pieces.map((pc, i) => {
+    const p = pc.project, b = document.createElement("button");
+    b.type = "button"; b.className = "cell"; b.dataset.category = p.category;
+    let size = (pc.index === 0 && p.featured) ? "big" : rhythm[r++ % rhythm.length];
+    if (size) b.classList.add(size);
+    b.setAttribute("aria-label", p.client + ", " + p.tag + ". Open project");
+    b.appendChild(mediaEl(pc.file, p.client + " – " + p.what));
+    b.addEventListener("click", () => openGallery(p, pc.index));
+    b.addEventListener("mouseenter", () => { cursor.innerHTML = ""; cursor.append(p.client); const s = document.createElement("small"); s.textContent = p.tag; cursor.append(s); cursor.classList.add("on"); });
+    b.addEventListener("mouseleave", () => cursor.classList.remove("on"));
+    return b;
+  });
+  bento.append(...cells);
+  window.addEventListener("pointermove", e => { cursor.style.left = e.clientX + "px"; cursor.style.top = e.clientY + "px"; });
+
+  ["all", "3d", "motion", "graphic"].forEach(f => document.getElementById("n-" + f).textContent = cells.filter(c => f === "all" || c.dataset.category === f).length);
+  document.querySelectorAll(".filters2 button").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".filters2 button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    cells.forEach(c => c.hidden = !(btn.dataset.f === "all" || c.dataset.category === btn.dataset.f));
+  }));
+</script>
+</body>
+</html>
