@@ -15,6 +15,8 @@
   a { color: inherit; }
   .mono { font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .02em; font-size: 12px; }
 
+  .makes { font-size: 19px !important; line-height: 1.35 !important; }
+  .word { display: inline-block; padding: 0 .3em; border-radius: .3em; background: #7DF9FF; color: #0A0A0A; transition: background .3s; }
   /* Top bar */
   .topbar { position: fixed; top: 0; left: 0; right: 0; height: var(--top); z-index: 30; display: flex; align-items: center; gap: 28px; padding: 0 14px; background: var(--bg); }
   .topbar .me { width: calc(var(--side) - 14px); font-size: 15px; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; }
@@ -110,7 +112,7 @@
 
 <aside class="side">
   <p>Multi-media designer based in Brighton, UK.</p>
-  <p>Makes 3D renders, motion and graphics for brands big and small, and strange little things for himself.</p>
+  <p class="makes">Makes <span class="word" id="word">3D renders</span> for brands, startups and fun.</p>
   <dl>
     <div><dt class="mono">Currently</dt><dd>Creative Lead at Storekit</dd></div>
     <div><dt class="mono">Tools</dt><dd>Blender, Photoshop, After Effects, Premiere</dd></div>
@@ -223,6 +225,12 @@
   }
   navBtns.forEach(b => b.addEventListener("click", () => setView(b.dataset.f)));
   document.getElementById("home").addEventListener("click", e => { e.preventDefault(); setView("all"); });
+
+  // Changing tagline word
+  const words = [["3D renders", "#7DF9FF"], ["motion", "#FF5A1F"], ["graphics", "#FF6AD5"], ["mascots", "#D9FF3F"], ["ads that work", "#7DF9FF"], ["weird art", "#FF6AD5"], ["shiny things", "#E8E8E8"]];
+  let wi = 0; const wordEl = document.getElementById("word");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    setInterval(() => { wi = (wi + 1) % words.length; wordEl.textContent = words[wi][0]; wordEl.style.background = words[wi][1]; }, 1800);
 
   // Live Brighton clock
   const clock = document.getElementById("clock");
