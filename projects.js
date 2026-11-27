@@ -8,7 +8,8 @@
   featured: true shows it on the homepage (keep it to about 6)
 */
 const PROJECTS = [
-  {client: "Storekit", tag: "Creative Lead · Campaigns · Film · Social", category: "graphic", featured: true, what: "Leading creative across brand films, customer stories, logo animation, app visuals and social.", thumb: "storekit-teaser.mp4", media: ["storekit-film.mp4","storekit-boom.webp","storekit-globe.mp4","field-map.mp4","pints-stat.webp","ezgif-optimize.mp4","salad-statement.mp4"]},
+  {client: "Storekit", tag: "Creative Lead · Campaigns · Film · Social", category: "graphic", featured: true, what: "Leading creative across brand films, customer stories, logo animation, app visuals and social.", thumb: "storekit-teaser.mp4", media: ["storekit-film.mp4","storekit-boom.webp","storekit-globe.mp4","field-map.mp4","pints-stat.webp","ezgif-optimize.mp4","salad-statement.mp4","crust-hero.webp","crust-title.mp4","crust-quote.webp"]},
+  {client: "tapl", tag: "Brand · Social campaign · App UI", category: "graphic", featured: true, what: "Launch social campaign for tapl, an app for finding pubs with pool, board games and quizzes: art direction, layouts, copy and app UI visuals.", media: ["tapl-1.webp","tapl-2.webp","tapl-4.webp","tapl-3.webp","tapl-5.webp","tapl-6.webp","tapl-7.webp"]},
   {client: "Kingswood", tag: "Brand · Print · Social", category: "graphic", featured: true, what: "Brochures, badges, social posts and a logo animation for an outdoor education provider.", media: ["kingswood-magazine.webp","gif-ad.mp4","kingswood-badge.webp","kingswood-review.webp","kw-thrive.mp4"]},
   {client: "Hylo Athletics", tag: "Campaign · Paid social", category: "graphic", featured: true, what: "Ad campaign and product visuals for a running shoe brand.", media: ["hylo-bounce.webp","hylo-durable.webp","render-1.webp"]},
   {client: "EDGELORD", tag: "Brand · Social · Motion", category: "graphic", featured: true, what: "Brand identity, social and web assets for a knife brand, from kinetic type to product shots.", media: ["edgelord-poster.webp","chopping-falling.mp4","spinning-razor.mp4","render-1-1.webp"]},
@@ -23,7 +24,7 @@ const PROJECTS = [
   {client: "Black Dog Pub", tag: "Social · Launch", category: "graphic", what: "Social launch campaign for a new pub's first pop-up lunch.", media: ["black-dog.webp"]},
   {client: "Live visuals", tag: "Projection · Motion", category: "motion", what: "Projected visuals for a live event in a concert venue.", media: ["projection.mp4"]},
   {client: "Tropic", tag: "Product visuals · 3D", category: "3d", what: "Product renders for Tropic's Skin Re-Leaf moisturiser.", media: ["tropic-2.webp","tropic-1.webp"]},
-  {client: "Kirkwood", tag: "Mascot · Web", category: "3d", what: "Low-poly owl mascot, designed and rendered for web and social.", media: ["kirkwood-owl.webp"]},
+  {client: "Kirkwood", tag: "Ads · Mascot · Web", category: "graphic", what: "Ad campaign and a low-poly owl mascot for a home renovation company.", media: ["kirkwood-ad.webp","kirkwood-owl.webp"]},
   {client: "Singha", tag: "Event visualisation", category: "3d", what: "Event stall visualised day and night for a pitch deck.", media: ["singha.webp","render-9-night.webp"]},
   {client: "Ms Haze", tag: "Ads · Social", category: "graphic", what: "Product ad creative.", media: ["ms-haze-lamp.webp"]},
   {client: "LABFRESH", tag: "Brand · Web", category: "graphic", what: "Graphics and web banners for a startup clothing brand, Amsterdam.", media: ["labfresh.webp","labfresh-banner.webp"]},
@@ -37,6 +38,8 @@ const PROJECTS = [
   {client: "Flashbay", tag: "Product visuals", category: "3d", what: "Product renders for branded bottles.", media: ["bottles.webp"]},
   {client: "styrxr", tag: "Product visuals · 3D", category: "3d", what: "Product render for a snack bar.", media: ["styrxr.webp"]},
   {client: "ST FAITHS RD", tag: "Album artwork", category: "graphic", what: "Album cover.", media: ["kahira-album.webp"]},
+  {client: "matchie.box", tag: "Product · 3D · Social", category: "3d", what: "Collectible characters and keyrings: 3D design, product shots, social posts and spin animations.", media: ["matchie-trio.webp","matchie-spin.mp4","matchie-keyring.webp","matchie-bug.webp"]},
+  {client: "Macbeth", tag: "Theatre · Title artwork", category: "graphic", what: "Hand-lettered title artwork for a queer telling of the Scottish play, used for posters, projection and YouTube.", media: ["macbeth-title.webp"]},
   {client: "ELLIPSOID", tag: "Album artwork · Type", category: "graphic", what: "Album cover artwork and lettering for my ELLIPSOID project.", media: ["ellipsoid-album.webp"]},
-  {client: "Ellipsoid (personal work)", tag: "Self-initiated · 3D · Art direction", category: "3d", what: "My own art project: a monochrome world of chrome figures, jewellery and red accents, made in Blender and Daz.", media: ["ell-red.webp","ell-knight.webp","ell-lighter-anim.mp4","ell-star-pendant.webp","ell-hand.webp","ell-key.webp","ell-ball.mp4","ell-hands.webp","ell-rings.webp","ell-hair.webp","ell-orbs.webp","ell-veil.webp","ell-key-anim.mp4","comet.webp","hair.webp","star.webp","pendant.webp","grass.webp","walking-animation.mp4"]},
+  {client: "Ellipsoid (personal work)", tag: "Self-initiated · 3D · Art direction", category: "3d", what: "My own art project: a monochrome world of chrome figures, jewellery and red accents, made in Blender and Daz.", media: ["ell-red.webp","ell-knight.webp","ell-lighter-anim.mp4","ell-star-pendant.webp","ell-hand.webp","ell-key.webp","ell-ball.mp4","ell-hands.webp","ell-rings.webp","ell-hair.webp","ell-orbs.webp","ell-veil.webp","ell-key-anim.mp4","comet.webp","hair.webp","star.webp","pendant.webp","grass.webp","walking-animation.mp4","ell-tugboat.webp"]},
 ];
