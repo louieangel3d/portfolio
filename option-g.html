@@ -81,8 +81,20 @@
   .g-head p { margin: 4px 0 0; color: var(--dim); }
   .g-close { font: inherit; background: none; color: var(--acc); border: 1px solid var(--acc); padding: 6px 14px; min-height: 40px; cursor: pointer; }
   .g-close:hover { background: var(--acc); color: var(--bg); }
-  .g-body { display: flex; flex-direction: column; gap: 14px; padding: 18px; }
-  .g-body img, .g-body video { width: 100%; height: auto; display: block; }
+  dialog { width: min(1400px, 96vw); }
+  .g-body { padding: 18px; }
+  .g-desc { margin: 0 0 16px; max-width: 70ch; line-height: 1.5; }
+  .g-film { margin-bottom: 14px; }
+  .g-film video { width: 100%; height: auto; display: block; }
+  .g-grid { columns: 3 240px; column-gap: 12px; }
+  .g-grid > * { break-inside: avoid; margin-bottom: 12px; }
+  .g-grid img, .g-grid video { width: 100%; height: auto; display: block; cursor: zoom-in; transition: opacity .2s; }
+  .g-grid img:hover, .g-grid video:hover { opacity: .85; }
+  .g-grid.few { columns: 2 300px; }
+  .g-grid.one { columns: 1; max-width: 900px; }
+  #zoom { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.94); cursor: zoom-out; padding: 3vh 3vw; }
+  #zoom.on { display: flex; }
+  #zoom img, #zoom video { max-width: 100%; max-height: 94vh; width: auto; height: auto; }
 
   @media (max-width: 760px) {
     :root { --side: 0px; }
@@ -218,9 +230,29 @@
     const c = document.createElement("button"); c.type = "button"; c.className = "g-close mono"; c.textContent = "Close"; c.onclick = () => d.close();
     head.append(t, c);
     const body = document.createElement("div"); body.className = "g-body";
-    const w = document.createElement("p"); w.style.margin = "0"; w.textContent = p.what; body.appendChild(w);
-    p.media.forEach((f, i) => body.appendChild(media(f, p.client + " " + (i + 1), true)));
+    const w = document.createElement("p"); w.className = "g-desc"; w.textContent = p.what; body.appendChild(w);
+    const films = p.media.filter(f => /-film\.mp4$/.test(f)), rest = p.media.filter(f => !films.includes(f));
+    films.forEach(f => { const box = document.createElement("div"); box.className = "g-film"; box.appendChild(media(f, p.client + " film", true)); body.appendChild(box); });
+    const g = document.createElement("div"); g.className = "g-grid" + (rest.length === 1 ? " one" : rest.length <= 4 ? " few" : "");
+    rest.forEach((f, i) => {
+      const el = media(f, p.client + " " + (i + 1), true);
+      if (el.tagName === "VIDEO") { el.controls = false; el.autoplay = true; el.muted = true; }
+      el.addEventListener("click", () => zoomTo(f, p.client + " " + (i + 1)));
+      g.appendChild(el);
+    });
+    body.appendChild(g);
     d.replaceChildren(head, body); d.showModal();
+  }
+
+  // Full-size view for a single piece
+  const zoom = document.createElement("div"); zoom.id = "zoom"; zoom.setAttribute("role", "dialog"); zoom.setAttribute("aria-label", "Full size view");
+  zoom.addEventListener("click", () => { zoom.classList.remove("on"); zoom.replaceChildren(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && zoom.classList.contains("on")) { e.preventDefault(); zoom.click(); } }, true);
+  function zoomTo(f, alt) {
+    const el = media(f, alt, true);
+    if (el.tagName === "VIDEO") { el.autoplay = true; el.muted = true; }
+    zoom.replaceChildren(el); zoom.classList.add("on");
+    (document.querySelector("dialog[open]") || document.body).appendChild(zoom);
   }
 
   const navBtns = document.querySelectorAll(".topbar nav button");
