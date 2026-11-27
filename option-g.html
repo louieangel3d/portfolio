@@ -44,7 +44,8 @@
 
   /* Grid */
   main { margin-left: var(--side); padding: var(--top) 14px 60px 0; }
-  .grid { columns: 3 260px; column-gap: 14px; }
+  .grid { display: flex; gap: 14px; align-items: flex-start; }
+  .grid .col { flex: 1 1 0; min-width: 0; }
   .item { display: block; width: 100%; break-inside: avoid; margin: 0 0 26px; padding: 0; border: 0; background: none; color: var(--acc); font: inherit; cursor: pointer; text-align: center; }
   .item[hidden] { display: none; }
   .item .m { position: relative; overflow: hidden; background: #161616; }
@@ -96,7 +97,6 @@
     .side { position: static; width: auto; padding: 8px 12px 20px; }
     .side .star { display: none; }
     main { margin: 0; padding: 0 12px 60px; }
-    .grid { columns: 1; }
   }
   @media (prefers-reduced-motion: reduce) { .star svg { animation: none; } }
 </style>
@@ -199,6 +199,7 @@
     const i = document.createElement("img"); i.src = src; i.alt = alt; i.loading = "lazy"; i.decoding = "async"; return i;
   }
 
+  const items = [];
   PROJECTS.forEach((p, k) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "item"; b.dataset.category = p.category;
@@ -212,8 +213,19 @@
     const s = document.createElement("small"); s.textContent = p.tag; cap.appendChild(s);
     b.append(m, cap);
     b.addEventListener("click", () => openGallery(p));
-    grid.appendChild(b);
+    items.push(b);
   });
+
+  // Fill columns left to right so the first row holds the first projects
+  function layout() {
+    const n = innerWidth < 760 ? 1 : innerWidth < 1100 ? 2 : 3;
+    if (grid.dataset.n == n) return;
+    grid.dataset.n = n;
+    const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "col"; return c; });
+    items.filter(it => !it.hidden).forEach((it, i) => cols[i % n].appendChild(it));
+    grid.replaceChildren(...cols);
+  }
+  layout(); addEventListener("resize", layout);
 
   function openGallery(p) {
     let d = document.querySelector("dialog");
@@ -233,7 +245,8 @@
   function setView(f) {
     navBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
     document.body.classList.toggle("show-info", f === "info");
-    grid.querySelectorAll(".item").forEach(el => el.hidden = !(f === "all" || f === "info" || el.dataset.category === f));
+    items.forEach(el => el.hidden = !(f === "all" || f === "info" || el.dataset.category === f));
+    grid.dataset.n = ""; layout();
     scrollTo({ top: 0 });
   }
   navBtns.forEach(b => b.addEventListener("click", () => setView(b.dataset.f)));
