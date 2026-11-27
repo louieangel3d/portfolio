@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Louie Angel – Option E: The Magazine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=6">
+<style>
+  body { background: #FBFAF6; color: #1A1A1A; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 22px 0; font-size: 14px; }
+  .bar nav { display: flex; gap: 20px; } .bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+  .mast { text-align: center; padding: 50px 0 70px; }
+  .mast h1 { margin: 0; font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(52px, 10vw, 150px); letter-spacing: -0.04em; line-height: .9; }
+  .mast p { margin: 22px auto 0; max-width: 520px; font-family: 'Fraunces', serif; font-size: 21px; line-height: 1.4; }
+  .mast p em { background: #FFE45C; font-style: italic; padding: 0 4px; }
+  .spread { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 80px 28px; padding-bottom: 40px; }
+  .item { border: 0; padding: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; position: relative; }
+  .item .media { overflow: hidden; background: #EEE; }
+  .item img, .item video { width: 100%; height: auto; display: block; transition: transform .6s ease; }
+  .item:hover img, .item:hover video { transform: scale(1.03); }
+  .item .cap { position: static; opacity: 1; background: none; color: inherit; padding: 12px 0 0; display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .item .cap strong { font-family: 'Fraunces', serif; font-weight: 400; font-size: 20px; }
+  .item .cap span { color: #777; }
+  .item:focus-visible { outline: 2px solid #1A1A1A; outline-offset: 8px; }
+  .sticker { position: absolute; z-index: 2; top: -18px; right: -14px; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.1; transform: rotate(12deg); transition: transform .3s; }
+  .item:hover .sticker { transform: rotate(-8deg) scale(1.08); }
+  .s3d { background: #9DB4FF; } .smotion { background: #FF9E73; } .sgraphic { background: #8FE0B0; }
+  .more { text-align: center; padding: 40px 0 20px; }
+  .more a { display: inline-block; font-family: 'Fraunces', serif; font-size: 22px; padding: 14px 28px; border: 1.5px solid #1A1A1A; border-radius: 999px; text-decoration: none; }
+  .more a:hover { background: #1A1A1A; color: #FBFAF6; }
+  .end { padding: 80px 0 30px; text-align: center; }
+  .end a.big { font-family: 'Fraunces', serif; font-style: italic; font-size: clamp(30px, 5vw, 64px); text-decoration: none; }
+  .end nav { display: flex; justify-content: center; gap: 20px; margin-top: 18px; color: #777; }
+  @media (max-width: 760px) { .spread { gap: 56px 16px; } .spread .item { grid-column: 1 / -1 !important; margin-top: 0 !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar"><span>Issue Nº 1 · Brighton</span><nav aria-label="Main"><a href="about.html">About</a><a href="https://www.instagram.com/_ellipsoid_/">Instagram</a><a href="mailto:whitedyerlouie@gmail.com">Email</a></nav></header>
+  <section class="mast">
+    <h1>Louie Angel</h1>
+    <p>A multi-media designer making 3D, motion and graphics for <em>all sorts</em> of brands.</p>
+  </section>
+  <main class="spread" id="spread"></main>
+  <div class="more"><a href="option-b.html">See everything (58 pieces) →</a></div>
+  <footer class="end"><a class="big" href="mailto:whitedyerlouie@gmail.com">whitedyerlouie@gmail.com</a><nav aria-label="Elsewhere"><a href="https://www.instagram.com/_ellipsoid_/">Instagram</a><a href="https://www.youtube.com/@pistolShoey">YouTube</a></nav></footer>
+</div>
+<script src="projects.js?v=6"></script>
+<script src="site.js?v=6"></script>
+<script>
+  // Twelve picks in an editorial rhythm: [project, piece index, columns start / span, push down]
+  const picks = [
+    ["Tropic", 0, "1 / span 7", 0], ["Kirkwood", 0, "9 / span 4", 120],
+    ["EDGELORD", 0, "2 / span 4", 0], ["Singha", 0, "7 / span 6", 60],
+    ["SOLAR", 0, "1 / span 5", 40], ["Storekit", 0, "7 / span 4", 0],
+    ["Hylo Athletics", 0, "2 / span 5", 0], ["Clayhem", 0, "8 / span 5", 90],
+    ["Ultimate Adventure", 0, "1 / span 4", 0], ["Sustainable Design Summit", 0, "6 / span 4", 70],
+    ["Personal work", 0, "10 / span 3", 0], ["Pizza Pilgrims", 0, "3 / span 4", 0]
+  ];
+  const label = { "3d": "3D", motion: "Motion", graphic: "Graphic" };
+  const spread = document.getElementById("spread");
+  picks.forEach(([name, idx, cols, down], i) => {
+    const p = PROJECTS.find(x => x.client === name); if (!p) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "item"; b.style.gridColumn = cols; b.style.marginTop = down + "px";
+    b.setAttribute("aria-label", p.client + ", " + p.tag + ". Open project");
+    const media = document.createElement("div"); media.className = "media"; media.appendChild(mediaEl(p.media[idx], p.client + " – " + p.what));
+    const cap = document.createElement("span"); cap.className = "cap"; cap.innerHTML = "<strong></strong><span></span>";
+    cap.firstChild.textContent = p.client; cap.lastChild.textContent = p.tag;
+    b.append(media, cap);
+    if (i % 3 === 0) { const s = document.createElement("span"); s.className = "sticker s" + p.category; s.textContent = label[p.category]; s.setAttribute("aria-hidden", "true"); b.prepend(s); }
+    b.addEventListener("click", () => openGallery(p, idx));
+    spread.appendChild(b);
+  });
+</script>
+</body>
+</html>

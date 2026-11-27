@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Louie Angel – Option D: The List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=6">
+<style>
+  body { background: #F2F0EA; color: #141414; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 22px 0; font-size: 14px; }
+  .bar nav { display: flex; gap: 20px; } .bar a { text-decoration: none; } .bar a:hover { text-decoration: underline; }
+  .hi { padding: 60px 0 50px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .hi h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 88px); line-height: .95; letter-spacing: -0.04em; }
+  .hi p { margin: 0; max-width: 340px; color: #555; line-height: 1.5; }
+  .legend { display: flex; gap: 18px; font-size: 13px; color: #555; padding-bottom: 14px; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid #141414; }
+  .row { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 16px; width: 100%; padding: 14px 0; border: 0; border-bottom: 1px solid #CFCBC0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: padding .25s ease, background .25s; }
+  .row .n { font-size: 13px; color: #888; font-variant-numeric: tabular-nums; }
+  .row .client { font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(24px, 3.2vw, 46px); letter-spacing: -0.025em; line-height: 1.05; }
+  .row .tag { font-size: 14px; color: #555; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .row .tag i { width: 9px; height: 9px; border-radius: 50%; }
+  .row:hover, .row:focus-visible { padding-left: 14px; background: #141414; color: #F2F0EA; outline: none; }
+  .row:hover .tag, .row:focus-visible .tag { color: #C9C6BC; }
+  .row .thumb-m { display: none; }
+  #peek { position: fixed; left: 0; top: 0; width: 340px; z-index: 50; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) rotate(-3deg) scale(.9); transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.2,1.3); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+  #peek.on { opacity: 1; transform: translate(-50%, -50%) rotate(2deg) scale(1); }
+  #peek img, #peek video { width: 100%; height: auto; display: block; }
+  @media (hover: none), (max-width: 700px) {
+    #peek { display: none; }
+    .row { grid-template-columns: 1fr; gap: 10px; }
+    .row .n { display: none; }
+    .row .thumb-m { display: block; order: -1; }
+  }
+  .end { padding: 90px 0 30px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .end a.big { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 4.5vw, 60px); letter-spacing: -0.03em; text-decoration: none; }
+  .end a.big:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar"><strong>Louie Angel</strong><nav aria-label="Main"><a href="about.html">About</a><a href="https://www.instagram.com/_ellipsoid_/">Instagram</a><a href="mailto:whitedyerlouie@gmail.com">Email</a></nav></header>
+  <section class="hi">
+    <h1>Selected projects,<br>2018 → now</h1>
+    <p>Multi-media designer in Brighton working across 3D, motion and graphic design. Hover a name to take a peek, click to see the whole thing.</p>
+  </section>
+  <div class="legend" aria-hidden="true"><span><i style="background:#3B5BFF"></i>3D</span><span><i style="background:#FF5C1F"></i>Motion</span><span><i style="background:#12A35C"></i>Graphic</span></div>
+  <ul class="list" id="list"></ul>
+  <footer class="end"><a class="big" href="mailto:whitedyerlouie@gmail.com">Let's make something →</a><nav aria-label="Elsewhere" style="display:flex;gap:20px"><a href="https://www.instagram.com/_ellipsoid_/">Instagram</a><a href="https://www.youtube.com/@pistolShoey">YouTube</a></nav></footer>
+</div>
+<div id="peek" aria-hidden="true"></div>
+<script src="projects.js?v=6"></script>
+<script src="site.js?v=6"></script>
+<script>
+  const col = { "3d": "#3B5BFF", motion: "#FF5C1F", graphic: "#12A35C" };
+  const list = document.getElementById("list"), peek = document.getElementById("peek");
+  const peekEls = {};
+  PROJECTS.forEach((p, i) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.className = "row"; b.setAttribute("aria-label", p.client + ", " + p.tag + ". Open project");
+    b.innerHTML = '<span class="n"></span><span class="client"></span><span class="tag"><i></i><span></span></span>';
+    b.querySelector(".n").textContent = String(i + 1).padStart(2, "0");
+    b.querySelector(".client").textContent = p.client;
+    b.querySelector(".tag i").style.background = col[p.category];
+    b.querySelector(".tag span").textContent = p.tag;
+    const m = document.createElement("div"); m.className = "thumb-m"; m.appendChild(mediaEl(p.media[0], p.client)); b.prepend(m);
+    b.addEventListener("click", () => openGallery(p, 0));
+    b.addEventListener("mouseenter", () => {
+      if (!peekEls[i]) peekEls[i] = mediaEl(p.media[0].replace(/\.mp4$/, "-poster.webp").replace(/-poster-poster/, "-poster"), "");
+      peek.replaceChildren(peekEls[i]); peek.classList.add("on");
+    });
+    b.addEventListener("mouseleave", () => peek.classList.remove("on"));
+    li.appendChild(b); list.appendChild(li);
+  });
+  window.addEventListener("pointermove", e => { peek.style.left = Math.min(e.clientX + 220, innerWidth - 180) + "px"; peek.style.top = e.clientY + "px"; });
+</script>
+</body>
+</html>

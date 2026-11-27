@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Louie Angel – Option F: The Stage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=6">
+<style>
+  body { background: var(--bg, #E9E6DD); color: var(--fg, #141414); transition: background .6s ease, color .6s ease; }
+  .wrap { min-height: 100vh; display: flex; flex-direction: column; padding: 0 24px; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 20px 0; font-size: 14px; }
+  .bar strong { font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .bar nav { display: flex; gap: 20px; } .bar a { color: inherit; text-decoration: none; } .bar a:hover { text-decoration: underline; }
+  .stage { flex: 1; display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.4fr); gap: 40px; align-items: center; padding: 10px 0 24px; }
+  .info .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+  .info h1 { margin: 10px 0 12px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(40px, 6vw, 92px); line-height: .92; letter-spacing: -0.045em; }
+  .info p { margin: 0; max-width: 400px; font-size: 17px; line-height: 1.5; opacity: .85; }
+  .info .ctl { display: flex; gap: 10px; margin-top: 28px; }
+  .info button { font: inherit; font-weight: 600; min-height: 48px; padding: 10px 22px; border-radius: 999px; border: 1.5px solid currentColor; background: none; color: inherit; cursor: pointer; }
+  .info button.solid { background: var(--fg, #141414); color: var(--bg, #E9E6DD); }
+  .hero { justify-self: center; position: relative; max-width: 100%; }
+  .hero button { border: 0; padding: 0; background: none; cursor: zoom-in; display: block; }
+  .hero img, .hero video { max-height: 64vh; width: auto; max-width: 100%; display: block; box-shadow: 0 30px 70px rgba(0,0,0,.28); animation: pop .5s cubic-bezier(.2,.8,.2,1.15); }
+  @keyframes pop { from { opacity: 0; transform: translateY(18px) rotate(-1.5deg) scale(.97); } }
+  .strip { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 22px; scrollbar-width: thin; }
+  .strip button { flex: 0 0 auto; width: 74px; height: 74px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: rgba(0,0,0,.1); opacity: .6; transition: opacity .2s, transform .2s; }
+  .strip button:hover { opacity: 1; transform: translateY(-3px); }
+  .strip button[aria-current="true"] { opacity: 1; border-color: currentColor; }
+  .strip img { width: 100%; height: 100%; object-fit: cover; }
+  .hint { font-size: 13px; opacity: .6; padding-bottom: 6px; }
+  @media (max-width: 800px) { .stage { grid-template-columns: 1fr; } .hero img, .hero video { max-height: 52vh; } }
+  @media (prefers-reduced-motion: reduce) { .hero img, .hero video { animation: none; } body { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar"><strong>Louie Angel</strong><nav aria-label="Main"><a href="about.html">About</a><a href="https://www.instagram.com/_ellipsoid_/">Instagram</a><a href="mailto:whitedyerlouie@gmail.com">Email</a></nav></header>
+  <section class="stage" aria-live="polite">
+    <div class="info">
+      <div class="eyebrow" id="tag"></div>
+      <h1 id="client"></h1>
+      <p id="what"></p>
+      <div class="ctl">
+        <button type="button" id="prev" aria-label="Previous project">←</button>
+        <button type="button" id="next" aria-label="Next project">→</button>
+        <button type="button" class="solid" id="open">See project</button>
+      </div>
+    </div>
+    <div class="hero" id="hero"></div>
+  </section>
+  <div class="hint">Multi-media designer in Brighton · 3D, motion &amp; graphic design · use ← → keys</div>
+  <nav class="strip" id="strip" aria-label="Projects"></nav>
+</div>
+<script src="projects.js?v=6"></script>
+<script src="site.js?v=6"></script>
+<script>
+  const list = PROJECTS.slice(0, 16);
+  const thumbOf = p => "images/" + p.media[0].replace(/\.mp4$/, "-poster.webp");
+  let cur = 0;
+  const strip = document.getElementById("strip");
+  const thumbs = list.map((p, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", p.client);
+    const img = document.createElement("img"); img.src = thumbOf(p); img.alt = ""; img.loading = "lazy";
+    b.appendChild(img); b.addEventListener("click", () => show(i)); strip.appendChild(b); return b;
+  });
+  // Take each piece's average colour for the page background
+  const colours = {};
+  function colourFor(i) {
+    return new Promise(res => {
+      if (colours[i]) return res(colours[i]);
+      const img = new Image(); img.src = thumbOf(list[i]);
+      img.onload = () => {
+        const c = document.createElement("canvas"); c.width = c.height = 12;
+        const x = c.getContext("2d"); x.drawImage(img, 0, 0, 12, 12);
+        const d = x.getImageData(0, 0, 12, 12).data; let r = 0, g = 0, b = 0;
+        for (let k = 0; k < d.length; k += 4) { r += d[k]; g += d[k + 1]; b += d[k + 2]; }
+        const n = d.length / 4; r /= n; g /= n; b /= n;
+        // soften toward paper so it never gets garish
+        r = r * .55 + 233 * .45; g = g * .55 + 230 * .45; b = b * .55 + 221 * .45;
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b);
+        if (lum < 150) { r *= .6; g *= .6; b *= .6; }
+        colours[i] = { bg: `rgb(${r|0},${g|0},${b|0})`, fg: lum < 150 ? "#F4F2EC" : "#141414" };
+        res(colours[i]);
+      };
+      img.onerror = () => res({ bg: "#E9E6DD", fg: "#141414" });
+    });
+  }
+  async function show(i) {
+    cur = (i + list.length) % list.length;
+    const p = list[cur];
+    document.getElementById("tag").textContent = p.tag;
+    document.getElementById("client").textContent = p.client;
+    document.getElementById("what").textContent = p.what;
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Open " + p.client);
+    const m = mediaEl(p.media[0], p.client + " – " + p.what, false);
+    if (m.tagName === "VIDEO") { m.src = m.dataset.src; m.autoplay = true; }
+    b.appendChild(m); b.addEventListener("click", () => openGallery(p, 0));
+    document.getElementById("hero").replaceChildren(b);
+    thumbs.forEach((t, k) => t.setAttribute("aria-current", String(k === cur)));
+    thumbs[cur].scrollIntoView({ inline: "nearest", block: "nearest" });
+    const c = await colourFor(cur);
+    document.body.style.setProperty("--bg", c.bg); document.body.style.setProperty("--fg", c.fg);
+  }
+  document.getElementById("prev").onclick = () => show(cur - 1);
+  document.getElementById("next").onclick = () => show(cur + 1);
+  document.getElementById("open").onclick = () => openGallery(list[cur], 0);
+  addEventListener("keydown", e => { if (document.querySelector("dialog[open]")) return; if (e.key === "ArrowRight") show(cur + 1); if (e.key === "ArrowLeft") show(cur - 1); });
+  show(0);
+</script>
+</body>
+</html>
