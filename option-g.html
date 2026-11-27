@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Louie Angel – Multi-media designer</title>
-<meta name="description" content="Louie Angel is a multi-media designer in Brighton working across 3D, motion and graphic design.">
+<title>Louie Angel – Multi-media designer &amp; Creative Lead</title>
+<meta name="description" content="Louie Angel is a multi-media designer in Brighton working across brand, campaigns, social, motion and 3D. Currently Creative Lead at Storekit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -107,20 +107,20 @@
   <a class="me" href="#" id="home"><i></i>Louie Angel</a>
   <nav class="mono" aria-label="Main">
     <button type="button" data-f="all" aria-pressed="true">Work</button>
-    <button type="button" data-f="3d" aria-pressed="false">3D</button>
-    <button type="button" data-f="motion" aria-pressed="false">Motion</button>
     <button type="button" data-f="graphic" aria-pressed="false">Graphic</button>
+    <button type="button" data-f="motion" aria-pressed="false">Motion</button>
+    <button type="button" data-f="3d" aria-pressed="false">3D</button>
     <button type="button" data-f="info" aria-pressed="false">Info</button>
   </nav>
   <span class="clock mono" id="clock" aria-label="Time in Brighton"></span>
 </header>
 
 <aside class="side">
-  <p>Multi-media designer based in Brighton, UK.</p>
-  <p class="makes">Makes <span class="word" id="word">3D renders</span> for brands, startups and fun.</p>
+  <p>Multi-media designer and Creative Lead based in Brighton, UK.</p>
+  <p class="makes">Makes <span class="word" id="word">brand identities</span> for brands, startups and fun.</p>
   <dl>
     <div><dt class="mono">Currently</dt><dd>Creative Lead at Storekit</dd></div>
-    <div><dt class="mono">Tools</dt><dd>Blender, Photoshop, After Effects, Premiere</dd></div>
+    <div><dt class="mono">Tools</dt><dd>Adobe Creative Suite (Photoshop, Illustrator, After Effects, Premiere Pro), Blender</dd></div>
     <div><dt class="mono">Let's talk</dt><dd><a href="mailto:whitedyerlouie@gmail.com">whitedyerlouie@gmail.com</a></dd></div>
   </dl>
   <div class="links mono">
@@ -147,8 +147,9 @@
   <div class="grid" id="grid"></div>
   <section class="info" aria-label="Info">
     <div>
-      <p class="lead">I'm Louie, a designer who started out behind a camera in Hastings and ended up in Blender.</p>
-      <p>I like making products look impossibly shiny and brands feel a bit more fun. These days that's 3D renders, motion, social content and the odd mascot, mostly for startups and product brands.</p>
+      <p class="lead">I'm Louie, a multi-media designer and Creative Lead who's happiest when a brief needs a bit of everything.</p>
+      <p>I've led creative for startups and worked across brand identity, social campaigns, paid ads, print, packaging, motion, video and 3D, often all for the same client. Starting out in film and photography taught me to think about the whole picture, not just the one asset.</p>
+      <p>Right now I'm Creative Lead at Storekit, where I look after everything from customer campaigns to social content.</p>
       <p>Open to freelance projects. Say hello at <a href="mailto:whitedyerlouie@gmail.com">whitedyerlouie@gmail.com</a>.</p>
     </div>
     <div>
@@ -176,7 +177,7 @@
   <button type="button" style="background:#E8E8E8" data-c="#E8E8E8" aria-label="Silver" aria-pressed="false"></button>
 </div>
 
-<script src="projects.js?v=7"></script>
+<script src="projects.js?v=8"></script>
 <script>
   const label = { "3d": "3D", motion: "Motion", graphic: "Graphic" };
   const grid = document.getElementById("grid");
@@ -239,7 +240,7 @@
   document.getElementById("home").addEventListener("click", e => { e.preventDefault(); setView("all"); });
 
   // Changing tagline word
-  const words = [["3D renders", "#7DF9FF"], ["motion", "#FF5A1F"], ["graphics", "#FF6AD5"], ["mascots", "#D9FF3F"], ["ads that work", "#7DF9FF"], ["weird art", "#FF6AD5"], ["shiny things", "#E8E8E8"]];
+  const words = [["brand identities", "#7DF9FF"], ["social campaigns", "#FF5A1F"], ["print", "#FF6AD5"], ["motion", "#D9FF3F"], ["packaging", "#7DF9FF"], ["ads that work", "#FF5A1F"], ["3D", "#E8E8E8"], ["content", "#FF6AD5"]];
   let wi = 0; const wordEl = document.getElementById("word");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
     setInterval(() => { wi = (wi + 1) % words.length; wordEl.textContent = words[wi][0]; wordEl.style.background = words[wi][1]; }, 1800);
