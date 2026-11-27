@@ -3,54 +3,295 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Louie Angel – Multi-media designer, Brighton</title>
-<meta name="description" content="Portfolio of Louie Angel, a Brighton-based multi-media designer working across 3D, motion and graphic design.">
-<meta property="og:title" content="Louie Angel – Multi-media designer">
-<meta property="og:description" content="3D, motion and graphic design from Brighton.">
+<title>Louie Angel – Multi-media designer &amp; Creative Lead, Brighton</title>
+<meta name="description" content="Louie Angel is a multi-media designer in Brighton working across brand, campaigns, social, motion and 3D. Currently Creative Lead at Storekit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0A0A0A; --acc: #D9FF3F; --dim: #8A8A80; --side: 230px; --top: 40px; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--acc); font-family: Inter, system-ui, sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .mono { font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .02em; font-size: 12px; }
+
+  .makes { font-size: 19px !important; line-height: 1.35 !important; }
+  .word { display: inline-block; padding: 0 .3em; border-radius: .3em; background: #7DF9FF; color: #0A0A0A; transition: background .3s; }
+  /* Top bar */
+  .topbar { position: fixed; top: 0; left: 0; right: 0; height: var(--top); z-index: 30; display: flex; align-items: center; gap: 28px; padding: 0 14px; background: var(--bg); }
+  .topbar .me { width: calc(var(--side) - 14px); font-size: 15px; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .topbar .me i { width: 12px; height: 12px; background: var(--acc); display: inline-block; transition: transform .4s; }
+  .topbar .me:hover i { transform: rotate(45deg); }
+  .topbar nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  .topbar nav button, .topbar nav a { font: inherit; background: none; border: 0; color: var(--acc); cursor: pointer; padding: 4px 8px; min-height: 32px; text-decoration: none; display: inline-flex; align-items: center; }
+  .topbar nav [aria-pressed="true"], .topbar nav button:hover, .topbar nav a:hover { background: var(--acc); color: var(--bg); }
+  .topbar .clock { margin-left: auto; color: var(--dim); white-space: nowrap; }
+
+  /* Sidebar */
+  .side { position: fixed; top: var(--top); left: 0; bottom: 0; width: var(--side); padding: 6px 14px 14px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; scrollbar-width: none; }
+  .side::-webkit-scrollbar { display: none; }
+  .side p { margin: 0; font-size: 15px; line-height: 1.3; }
+  .side dl { margin: 0; display: grid; gap: 10px; }
+  .side dt { color: var(--dim); margin-bottom: 2px; }
+  .side dd { margin: 0; font-size: 14px; line-height: 1.3; }
+  .side .links { display: grid; gap: 6px; margin-top: auto; }
+  .side .links a { text-decoration: none; } .side .links a:hover { text-decoration: underline; }
+
+  /* Grid */
+  main { margin-left: var(--side); padding: var(--top) 14px 60px 0; }
+  .grid { display: flex; gap: 14px; align-items: flex-start; }
+  .grid .col { flex: 1 1 0; min-width: 0; }
+  .item { display: block; width: 100%; break-inside: avoid; margin: 0 0 22px; padding: 0; border: 0; background: none; color: var(--acc); font: inherit; cursor: pointer; text-align: center; }
+  .item[hidden] { display: none; }
+  .item .m { position: relative; overflow: hidden; background: #161616; }
+  .item img, .item video { display: block; width: 100%; height: auto; transition: transform .5s ease, filter .3s; }
+  .item:hover img, .item:hover video { transform: scale(1.02); }
+  .item .cap { display: block; padding: 8px 8px 0; font-size: 13px; line-height: 1.3; }
+  .item .cap small { display: block; color: var(--dim); font-family: 'Space Mono', monospace; font-size: 11px; text-transform: uppercase; margin-top: 3px; }
+  .item:hover .cap { text-decoration: underline; text-underline-offset: 3px; }
+  .item:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+  .item .n { position: absolute; top: 8px; left: 8px; background: var(--bg); color: var(--acc); padding: 2px 6px; opacity: 0; transition: opacity .2s; }
+  .item:hover .n { opacity: 1; }
+
+  /* Hover: dim everything except the piece under the cursor */
+  @media (hover: hover) {
+    .item, .g-grid > * { transition: opacity .3s ease, filter .3s ease; }
+    .grid:has(.item:hover) .item:not(:hover),
+    .g-grid:has(> :hover) > :not(:hover) { opacity: .25; filter: grayscale(.6); }
+  }
+  @media (prefers-reduced-motion: reduce) { .item, .g-grid > * { transition: none; } }
+
+  /* Info panel */
+  .info { display: none; padding: 70px 40px 80px 30px; }
+  body.show-info .grid { display: none; }
+  body.show-info .info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 60px 90px; max-width: 1200px; }
+  .info .lead { margin: 0 0 22px; font-size: clamp(20px, 1.9vw, 26px); font-weight: 400; line-height: 1.4; color: var(--acc); max-width: 30ch; }
+  .info p { margin: 0 0 16px; font-size: 15px; line-height: 1.6; color: #CFCFC6; max-width: 46ch; }
+  .info h3 { margin: 0 0 18px; color: var(--dim); font-weight: 400; }
+  .info ul { list-style: none; padding: 0; margin: 0; }
+  .info li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid #1F1F1F; font-size: 14px; line-height: 1.45; color: #CFCFC6; }
+  .info li:last-child { border-bottom: 1px solid #1F1F1F; }
+  .info li span:first-child { color: var(--dim); padding-top: 1px; }
+  .info li strong { color: var(--acc); font-weight: 500; }
+  @media (max-width: 1000px) { body.show-info .info { grid-template-columns: 1fr; padding: 40px 0 60px; } }
+
+  /* Colour swatches, bottom right */
+  .swatches { position: fixed; right: 14px; bottom: 14px; z-index: 30; display: flex; }
+  .swatches button { width: 22px; height: 14px; border: 0; padding: 0; cursor: pointer; }
+  .swatches button:hover { transform: translateY(-3px); }
+  .swatches button[aria-pressed="true"] { outline: 1px solid #fff; outline-offset: 1px; position: relative; z-index: 1; }
+
+  /* Gallery */
+  dialog { width: min(1100px, 96vw); max-height: 94vh; border: 1px solid var(--acc); padding: 0; background: var(--bg); color: var(--acc); }
+  dialog::backdrop { background: rgba(0,0,0,.85); }
+  .g-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; background: var(--bg); border-bottom: 1px solid #262626; }
+  .g-head h2 { margin: 0; font-size: 20px; font-weight: 500; }
+  .g-head p { margin: 4px 0 0; color: var(--dim); }
+  .g-close { font: inherit; background: none; color: var(--acc); border: 1px solid var(--acc); padding: 6px 14px; min-height: 40px; cursor: pointer; }
+  .g-close:hover { background: var(--acc); color: var(--bg); }
+  dialog { width: min(1400px, 96vw); }
+  .g-body { padding: 18px; }
+  .g-desc { margin: 0 0 16px; max-width: 70ch; line-height: 1.5; }
+  .g-film { margin-bottom: 14px; }
+  .g-film video { width: 100%; height: auto; display: block; }
+  .g-grid { columns: 4 240px; column-gap: 12px; }
+  .g-grid > * { break-inside: avoid; margin-bottom: 12px; }
+  .g-grid img, .g-grid video { width: 100%; height: auto; display: block; cursor: zoom-in; transition: opacity .2s; }
+  .g-grid.few { columns: 2 300px; }
+  .g-grid.one { columns: 1; max-width: 900px; }
+  #zoom { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.94); cursor: zoom-out; padding: 3vh 3vw; }
+  #zoom.on { display: flex; }
+  #zoom img, #zoom video { max-width: 100%; max-height: 94vh; width: auto; height: auto; }
+
+  @media (max-width: 760px) {
+    :root { --side: 0px; }
+    .topbar { position: sticky; flex-wrap: wrap; height: auto; padding: 10px 12px; gap: 8px 16px; }
+    .topbar .me { width: auto; }
+    .topbar .clock { display: none; }
+    .side { position: static; width: auto; padding: 8px 12px 20px; }
+    main { margin: 0; padding: 0 12px 60px; }
+  }
+ 
+</style>
 </head>
 <body>
-<div class="page">
 
-<header class="top">
-  <a class="name" href="index.html">Louie Angel</a>
-  <nav aria-label="Main">
-    <a href="index.html" aria-current="page">Work</a>
-    <a href="about.html">About</a>
-    <a href="https://www.instagram.com/_ellipsoid_/">Instagram</a>
-    <a href="mailto:whitedyerlouie@gmail.com">Email</a>
+<header class="topbar">
+  <a class="me" href="#" id="home"><i></i>Louie Angel</a>
+  <nav class="mono" aria-label="Main">
+    <button type="button" data-f="all" aria-pressed="true">Work</button>
+    <button type="button" data-f="graphic" aria-pressed="false">Graphic</button>
+    <button type="button" data-f="motion" aria-pressed="false">Motion</button>
+    <button type="button" data-f="3d" aria-pressed="false">3D</button>
+    <button type="button" data-f="info" aria-pressed="false">Info</button>
   </nav>
+  <span class="clock mono" id="clock" aria-label="Time in Brighton"></span>
 </header>
 
-<main>
-  <section class="intro">
-    <p>Louie Angel is a multi-media designer in Brighton, <span>working across 3D, motion and graphic design. Currently Creative Lead at Storekit.</span></p>
-  </section>
-
-  <div class="filters" role="group" aria-label="Filter work">
-    <button type="button" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" data-filter="3d" aria-pressed="false">3D</button>
-    <button type="button" data-filter="motion" aria-pressed="false">Motion</button>
-    <button type="button" data-filter="graphic" aria-pressed="false">Graphic</button>
-  </div>
-
-  <div class="wall" id="wall"></div>
-</main>
-
-<footer class="foot">
-  <a class="big" href="mailto:whitedyerlouie@gmail.com">whitedyerlouie@gmail.com</a>
-  <nav aria-label="Elsewhere">
+<aside class="side">
+  <p>Multi-media designer and Creative Lead based in Brighton, UK.</p>
+  <p class="makes">Makes <span class="word" id="word">brand identities</span> for companies big and small.</p>
+  <dl>
+    <div><dt class="mono">Currently</dt><dd>Creative Lead at Storekit</dd></div>
+    <div><dt class="mono">Tools</dt><dd>Adobe Creative Suite (Photoshop, Illustrator, After Effects, Premiere Pro), Blender</dd></div>
+    <div><dt class="mono">Let's talk</dt><dd><a href="mailto:whitedyerlouie@gmail.com">whitedyerlouie@gmail.com</a></dd></div>
+  </dl>
+  <div class="links mono">
+    <a href="mailto:whitedyerlouie@gmail.com">Email</a>
     <a href="https://www.instagram.com/_ellipsoid_/">Instagram</a>
     <a href="https://www.youtube.com/@pistolShoey">YouTube</a>
-    <a href="about.html">About</a>
-  </nav>
-</footer>
+  </div>
+</aside>
 
+<main>
+  <div class="grid" id="grid"></div>
+  <section class="info" aria-label="Info">
+    <div>
+      <p class="lead">I'm Louie, a multi-media designer and Creative Lead who's happiest when a brief needs a bit of everything.</p>
+      <p>I've led creative in-house and worked across brand identity, social campaigns, paid ads, print, packaging, motion, video and 3D, often all for the same client. Starting out in film and photography taught me to think about the whole picture, not just the one asset.</p>
+      <p>Right now I'm Creative Lead at Storekit, where I look after everything from customer campaigns to social content.</p>
+      <p>Open to freelance projects. Say hello at <a href="mailto:whitedyerlouie@gmail.com">whitedyerlouie@gmail.com</a>.</p>
+    </div>
+    <div>
+      <h3 class="mono">Experience</h3>
+      <ul>
+        <li><span class="mono">2025 – now</span><span><strong>Creative Lead</strong>, Storekit</span></li>
+        <li><span class="mono">2025</span><span><strong>Creative Lead</strong>, Pockla</span></li>
+        <li><span class="mono">2024 – 25</span><span><strong>Multi-media Designer</strong>, Inspiring Learning</span></li>
+        <li><span class="mono">Ongoing</span><span><strong>Social Media Consultant</strong>, upcoming video game</span></li>
+        <li><span class="mono">2023 – 24</span><span><strong>Junior Designer</strong>, Elite Exhibitions</span></li>
+        <li><span class="mono">2022 – 23</span><span><strong>Content Creator</strong>, TheGutCo</span></li>
+        <li><span class="mono">2018 – 20</span><span><strong>Seasonal Lecturer</strong>, Sussex College</span></li>
+        <li><span class="mono">2018</span><span><strong>Design intern</strong>, LABFRESH, Amsterdam</span></li>
+        <li><span class="mono">2015 – 22</span><span><strong>Freelance</strong> film &amp; graphic design</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="swatches" role="group" aria-label="Change colour">
+  <button type="button" style="background:#D9FF3F" data-c="#D9FF3F" aria-label="Acid yellow" aria-pressed="true"></button>
+  <button type="button" style="background:#7DF9FF" data-c="#7DF9FF" aria-label="Ice blue" aria-pressed="false"></button>
+  <button type="button" style="background:#FF6AD5" data-c="#FF6AD5" aria-label="Pink" aria-pressed="false"></button>
+  <button type="button" style="background:#FF5A1F" data-c="#FF5A1F" aria-label="Orange" aria-pressed="false"></button>
+  <button type="button" style="background:#E8E8E8" data-c="#E8E8E8" aria-label="Silver" aria-pressed="false"></button>
 </div>
-<script src="projects.js?v=4"></script>
-<script src="site.js?v=4"></script>
+
+<script src="projects.js?v=12"></script>
+<script>
+  const label = { "3d": "3D", motion: "Motion", graphic: "Graphic" };
+  const grid = document.getElementById("grid");
+
+  const lazy = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause();
+  }), { rootMargin: "300px" });
+
+  function media(file, alt, full) {
+    const src = "images/" + file;
+    if (/\.mp4$/.test(file)) {
+      const v = document.createElement("video");
+      Object.assign(v, { muted: true, loop: true, playsInline: true }); v.setAttribute("muted", "");
+      v.poster = src.replace(".mp4", "-poster.webp"); v.setAttribute("aria-label", alt);
+      if (full) { v.src = src; v.controls = true; if (/-film\.mp4$/.test(file)) { v.muted = false; v.removeAttribute("muted"); v.loop = false; } else { v.autoplay = true; } } else { v.dataset.src = src; lazy.observe(v); }
+      return v;
+    }
+    const i = document.createElement("img"); i.src = src; i.alt = alt; i.loading = "lazy"; i.decoding = "async"; return i;
+  }
+
+  const items = [];
+  PROJECTS.forEach((p, k) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "item"; b.dataset.category = p.category;
+    b.setAttribute("aria-label", p.client + ": " + p.what + " Open project");
+    const m = document.createElement("span"); m.className = "m";
+    m.appendChild(media(p.thumb || p.media[0], p.client + " – " + p.what));
+    const extra = p.thumb ? p.media.length : p.media.length - 1;
+    if (extra > 0) { const n = document.createElement("span"); n.className = "n mono"; n.textContent = "+" + extra + " more"; m.appendChild(n); }
+    const cap = document.createElement("span"); cap.className = "cap";
+    cap.textContent = p.what.replace(/\.$/, "") + " for " + p.client;
+    if (p.client === "Personal work") cap.textContent = "Self-initiated renders and artwork";
+    const s = document.createElement("small"); s.textContent = p.tag; cap.appendChild(s);
+    b.append(m, cap);
+    b.addEventListener("click", () => openGallery(p));
+    items.push(b);
+  });
+
+  // Fill columns left to right so the first row holds the first projects
+  function layout() {
+    const w = grid.clientWidth || innerWidth; const n = innerWidth < 760 ? 1 : Math.max(2, Math.min(6, Math.round(w / 400)));
+    if (grid.dataset.n == n) return;
+    grid.dataset.n = n;
+    const cols = Array.from({ length: n }, () => { const c = document.createElement("div"); c.className = "col"; return c; });
+    items.filter(it => !it.hidden).forEach((it, i) => cols[i % n].appendChild(it));
+    grid.replaceChildren(...cols);
+  }
+  layout(); addEventListener("resize", layout);
+
+  function openGallery(p) {
+    let d = document.querySelector("dialog");
+    if (!d) { d = document.createElement("dialog"); d.addEventListener("click", e => { if (e.target === d) d.close(); }); d.addEventListener("close", () => d.replaceChildren()); document.body.appendChild(d); }
+    const head = document.createElement("div"); head.className = "g-head";
+    const t = document.createElement("div"); const h = document.createElement("h2"); h.textContent = p.client;
+    const q = document.createElement("p"); q.className = "mono"; q.textContent = p.tag; t.append(h, q);
+    const c = document.createElement("button"); c.type = "button"; c.className = "g-close mono"; c.textContent = "Close"; c.onclick = () => d.close();
+    head.append(t, c);
+    const body = document.createElement("div"); body.className = "g-body";
+    const w = document.createElement("p"); w.className = "g-desc"; w.textContent = p.what; body.appendChild(w);
+    const films = p.media.filter(f => /-film\.mp4$/.test(f)), rest = p.media.filter(f => !films.includes(f));
+    films.forEach(f => { const box = document.createElement("div"); box.className = "g-film"; box.appendChild(media(f, p.client + " film", true)); body.appendChild(box); });
+    const g = document.createElement("div"); g.className = "g-grid" + (rest.length === 1 ? " one" : rest.length <= 4 ? " few" : "");
+    rest.forEach((f, i) => {
+      const el = media(f, p.client + " " + (i + 1), true);
+      if (el.tagName === "VIDEO") { el.controls = false; el.autoplay = true; el.muted = true; }
+      el.addEventListener("click", () => zoomTo(f, p.client + " " + (i + 1)));
+      g.appendChild(el);
+    });
+    body.appendChild(g);
+    d.replaceChildren(head, body); d.showModal();
+  }
+
+  // Full-size view for a single piece
+  const zoom = document.createElement("div"); zoom.id = "zoom"; zoom.setAttribute("role", "dialog"); zoom.setAttribute("aria-label", "Full size view");
+  zoom.addEventListener("click", () => { zoom.classList.remove("on"); zoom.replaceChildren(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && zoom.classList.contains("on")) { e.preventDefault(); zoom.click(); } }, true);
+  function zoomTo(f, alt) {
+    const el = media(f, alt, true);
+    if (el.tagName === "VIDEO") { el.autoplay = true; el.muted = true; }
+    zoom.replaceChildren(el); zoom.classList.add("on");
+    (document.querySelector("dialog[open]") || document.body).appendChild(zoom);
+  }
+
+  const navBtns = document.querySelectorAll(".topbar nav button");
+  function setView(f) {
+    navBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+    document.body.classList.toggle("show-info", f === "info");
+    items.forEach(el => el.hidden = !(f === "all" || f === "info" || el.dataset.category === f));
+    grid.dataset.n = ""; layout();
+    scrollTo({ top: 0 });
+  }
+  navBtns.forEach(b => b.addEventListener("click", () => setView(b.dataset.f)));
+  document.getElementById("home").addEventListener("click", e => { e.preventDefault(); setView("all"); });
+
+  // Changing tagline word
+  const words = [["brand identities", "#7DF9FF"], ["social campaigns", "#FF5A1F"], ["print", "#FF6AD5"], ["motion", "#D9FF3F"], ["packaging", "#7DF9FF"], ["ads that work", "#FF5A1F"], ["3D", "#E8E8E8"], ["content", "#FF6AD5"]];
+  let wi = 0; const wordEl = document.getElementById("word");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    setInterval(() => { wi = (wi + 1) % words.length; wordEl.textContent = words[wi][0]; wordEl.style.background = words[wi][1]; }, 1800);
+
+  if (location.hash === "#info") setView("info");
+
+  // Live Brighton clock
+  const clock = document.getElementById("clock");
+  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const tick = () => clock.textContent = "Brighton · " + fmt.format(new Date());
+  tick(); setInterval(tick, 1000);
+
+  // Colour swatches (remembered between visits)
+  const sw = document.querySelectorAll(".swatches button");
+  function setAcc(c) { document.documentElement.style.setProperty("--acc", c); sw.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === c))); try { localStorage.setItem("acc", c); } catch (e) {} }
+  sw.forEach(b => b.addEventListener("click", () => setAcc(b.dataset.c)));
+  try { const saved = localStorage.getItem("acc"); if (saved) setAcc(saved); } catch (e) {}
+</script>
 </body>
 </html>
