@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Private project – Louie Angel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0A0A0A; --acc: #D9FF3F; --dim: #9A9A90; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; background: var(--bg); color: var(--acc); font: 400 16px/1.45 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .me { display: inline-flex; align-items: center; gap: 8px; padding: 12px 14px; justify-self: start; color: inherit; font-size: 15px; font-weight: 500; text-decoration: none; }
+  .me i { width: 12px; height: 12px; background: var(--acc); transition: transform .4s; }
+  .me:hover i { transform: rotate(45deg); }
+  main { align-self: center; justify-self: center; width: min(440px, 100%); padding: 24px 20px 14vh; }
+  h1 { margin: 0 0 12px; font-size: clamp(32px, 7vw, 46px); font-weight: 500; line-height: 1.05; letter-spacing: -.03em; }
+  p { margin: 0 0 28px; color: #CFCFC6; }
+  label { display: block; margin-bottom: 8px; }
+  form div { display: flex; gap: 8px; }
+  input { flex: 1; min-width: 0; height: 52px; padding: 0 14px; border: 1px solid var(--acc); border-radius: 0; background: none; color: var(--acc); font: inherit; }
+  button { height: 52px; padding: 0 22px; border: 0; border-radius: 0; background: var(--acc); color: var(--bg); font: inherit; font-weight: 500; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  output { display: block; min-height: 1.5em; margin-top: 12px; color: #fff; }
+</style>
+</head>
+<body>
+<a class="me" href="/"><i></i>Louie Angel</a>
+<main>
+  <h1>This one’s private</h1>
+  <p>Pop in the password I sent you and it’ll open up.</p>
+  <form id="f"><label for="pw">Password</label><div><input id="pw" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required autofocus><button id="go">Open</button></div><output id="o" role="status"></output></form>
+  <noscript><p>You’ll need JavaScript switched on to open this.</p></noscript>
+</main>
+<script>
+  // The project is encrypted in site.bin (AES-GCM, key from the password), so nothing readable sits in this repo.
+  const $ = id => document.getElementById(id), KEY = 'la-joes';
+  const store = v => { try { if (v === undefined) return sessionStorage.getItem(KEY); v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch (e) {} };
+  async function open_(raw) {
+    const pw = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const res = await fetch('site.bin'); if (!res.ok) throw new Error('load');
+    const b = new Uint8Array(await res.arrayBuffer());
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: b.slice(0, 16), iterations: 600000 }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    let gz; try { gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28) }, key, b.slice(28)); } catch (e) { throw new Error('password'); }
+    const html = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    store(pw); document.open(); document.write(html); document.close();
+  }
+  async function go(v, quiet) {
+    $('go').disabled = true; $('o').textContent = 'Opening…';
+    try { await open_(v); } catch (e) {
+      $('go').disabled = false; store('');
+      $('o').textContent = quiet ? '' : e.message === 'password' ? 'That’s not the right password. Have another go.' : 'Couldn’t load it. Check your connection and try again.';
+      $('pw').select();
+    }
+  }
+  $('f').onsubmit = e => { e.preventDefault(); go($('pw').value); };
+  const saved = store(); if (saved) go(saved, true);
+</script>
+</body>
+</html>
